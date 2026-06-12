@@ -1,0 +1,37 @@
+detection:
+  model: yolov8n.pt          # auto-downloaded on first run
+  confidence: 0.4
+  tracker: bytetrack.yaml    # built-in ultralytics tracker
+  device: mps                # mps | cuda | cpu
+
+segmentation:
+  checkpoint: data/checkpoints/sam2_hiera_small.pt
+  config: sam2_hiera_s        # matches checkpoint
+  device: mps
+
+pose:
+  model_complexity: 1         # 0=fast, 1=balanced, 2=accurate
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+features:
+  min_visibility: 0.5
+
+embedding:
+  model: osnet_x1_0           # torchreid model name
+  weights: data/checkpoints/osnet_x1_0_market.pth
+  device: mps
+  fallback_torchvision: true  # use ResNet50 if torchreid not installed
+
+database:
+  path: data/db/identities.db
+  faiss_index: data/db/index.faiss
+  appearance_weight: 0.3
+  skeletal_weight: 0.5
+  gait_weight: 0.2
+  match_threshold: 0.75       # cosine similarity — above = same person
+
+video:
+  frame_skip: 5               # process every Nth frame
+  max_frames: null            # null = entire video
+  track_merge_threshold: 0.82 # cosine sim above which two tracks are the same person

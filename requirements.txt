@@ -1,0 +1,17 @@
+ultralytics>=8.2.0
+mediapipe>=0.10.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+tqdm>=4.65.0
+PyYAML>=6.0
+faiss-cpu>=1.7.4
+scipy>=1.11.0
+
+# SAM2 — install separately:
+#   pip install git+https://github.com/facebookresearch/sam2.git
+#
+# torchreid — install separately (optional, improves appearance embeddings):
+#   pip install git+https://github.com/KaiyangZhou/deep-person-reid.git
+#
+# torch + torchvision already in `dl` conda env (2.2.2 / 0.17.2)
